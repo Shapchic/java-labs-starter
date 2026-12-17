@@ -1,14 +1,19 @@
+Вот готовый DataAnalyticsTest.java со всеми нужными импортами и двумя добавленными тестами в конце (проверка HashMap и ошибка при повторном использовании стрима). Можешь просто полностью скопировать и заменить файл:
 package edu.course.lab07;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("Тестирование аналитики DataAnalytics на базе Stream API")
@@ -166,4 +171,30 @@ class DataAnalyticsTest {
         assertEquals(20.0, averages.get("cat"), 0.0001);
         assertEquals(25.0, averages.get("dog"), 0.0001);
     }
+
+
+    @Test
+    @DisplayName("groupingBy возвращает HashMap по умолчанию")
+    void shouldReturnHashMapFromGroupingBy() {
+        List<DataSample> samples = createSamples();
+
+        Map<String, Long> counts = analytics.countByLabel(samples);
+        Map<String, Double> averages = analytics.averageFeatureCountByLabel(samples);
+
+        assertInstanceOf(HashMap.class, counts);
+        assertInstanceOf(HashMap.class, averages);
+    }
+
+
+    @Test
+    @DisplayName("Повторное использование стрима вызывает IllegalStateException")
+    void shouldThrowWhenStreamIsReused() {
+        Stream<DataSample> stream = createSamples().stream();
+
+        long count = stream.count();
+        assertEquals(5, count);
+
+        assertThrows(IllegalStateException.class, stream::toList);
+    }
 }
+
