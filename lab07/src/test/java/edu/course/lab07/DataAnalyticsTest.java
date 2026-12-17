@@ -174,8 +174,7 @@ class DataAnalyticsTest {
 
 
     @Test
-    @DisplayName("groupingBy возвращает HashMap по умолчанию")
-    void shouldReturnHashMapFromGroupingBy() {
+    void hashm() {
         List<DataSample> samples = createSamples();
 
         Map<String, Long> counts = analytics.countByLabel(samples);
@@ -187,8 +186,7 @@ class DataAnalyticsTest {
 
 
     @Test
-    @DisplayName("Повторное использование стрима вызывает IllegalStateException")
-    void shouldThrowWhenStreamIsReused() {
+    void streama() {
         Stream<DataSample> stream = createSamples().stream();
 
         long count = stream.count();
